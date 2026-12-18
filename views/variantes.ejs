@@ -1,0 +1,113 @@
+<%- include('partials/header') %>
+
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+
+    <!-- Cabeçalho -->
+    <section class="mb-4">
+
+        <a href="/produtos"
+           class="text-decoration-none text-secondary">
+            ← Voltar aos produtos
+        </a>
+
+        <h1 class="mt-3">Variantes do Produto</h1>
+
+        <p class="text-muted">
+            Gerir tamanhos, cores e SKU de:
+            <strong><%= produto.nome %></strong>
+        </p>
+
+    </section>
+
+    <!-- Lista de variantes -->
+    <section class="card dashboard-card">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <h2 class="h5 mb-0">
+                    Tamanhos e cores
+                </h2>
+
+                <a
+                    href="/produtos/<%= produto.id_produto %>/variantes/novo"
+                    class="btn btn-dark"
+                >
+                    + Nova variante
+                </a>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>SKU</th>
+                            <th>Tamanho</th>
+                            <th>Cor</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <% if (variantes.length === 0) { %>
+
+                            <tr>
+                                <td colspan="4"
+                                    class="text-center text-muted py-4">
+                                    Este produto ainda não tem variantes.
+                                </td>
+                            </tr>
+
+                        <% } else { %>
+
+                            <% variantes.forEach(variante => { %>
+
+                                <tr>
+
+                                    <td>
+                                        <strong><%= variante.sku %></strong>
+                                    </td>
+
+                                    <td>
+                                        <%= variante.tamanho %>
+                                    </td>
+
+                                    <td>
+                                        <%= variante.cor %>
+                                    </td>
+
+                                    <td>
+                                        <a
+                                            href="/produtos/<%= produto.id_produto %>/variantes/<%= variante.id_variante %>/editar"
+                                            class="btn btn-outline-dark btn-sm"
+                                        >
+                                            Editar
+                                        </a>
+                                    </td>
+
+                                </tr>
+
+                            <% }); %>
+
+                        <% } %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<%- include('partials/footer') %>

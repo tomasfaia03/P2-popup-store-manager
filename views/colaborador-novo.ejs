@@ -1,0 +1,147 @@
+<%- include('partials/header') %>
+
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+
+    <!-- CABEÇALHO -->
+    <section class="mb-4">
+
+        <a
+            href="/colaboradores"
+            class="text-decoration-none text-secondary"
+        >
+            ← Voltar aos colaboradores
+        </a>
+
+        <h1 class="mt-3 mb-2">
+            Novo Colaborador
+        </h1>
+
+        <p class="text-muted">
+            Regista um novo colaborador da equipa
+            Forged By Vigi.
+        </p>
+
+    </section>
+
+
+    <!-- FORMULÁRIO -->
+    <section class="card dashboard-card">
+
+        <div class="card-body p-4">
+
+            <h2 class="h5 mb-4">
+                Dados do colaborador
+            </h2>
+
+            <!-- MENSAGEM DE ERRO -->
+            <% if (erro) { %>
+
+                <div class="alert alert-danger" role="alert">
+                    <%= erro %>
+                </div>
+
+            <% } %>
+
+
+            <form action="/colaboradores" method="POST">
+
+                <!-- NOME -->
+                <div class="mb-3">
+
+                    <label for="nome" class="form-label">
+                        Nome completo
+                        <span class="text-danger">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        class="form-control"
+                        value="<%= dados.nome %>"
+                        placeholder="Ex.: João Silva"
+                        maxlength="150"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+                <div class="mb-3">
+
+                    <label for="email" class="form-label">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        class="form-control"
+                        value="<%= dados.email %>"
+                        placeholder="Ex.: joao@exemplo.pt"
+                        autocomplete="email"
+                    >
+
+                    <div class="form-text">
+                        Campo opcional.
+                    </div>
+
+                </div>
+
+
+                <!-- TELEFONE -->
+                <div class="mb-4">
+
+                    <label for="telefone" class="form-label">
+                        Telefone
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="telefone"
+                        name="telefone"
+                        class="form-control"
+                        value="<%= dados.telefone %>"
+                        placeholder="Ex.: 912345678"
+                        autocomplete="tel"
+                    >
+
+                    <div class="form-text">
+                        Campo opcional.
+                    </div>
+
+                </div>
+
+
+                <!-- BOTÕES -->
+                <div class="d-flex flex-wrap gap-2">
+
+                    <button
+                        type="submit"
+                        class="btn btn-dark"
+                    >
+                        Guardar colaborador
+                    </button>
+
+                    <a
+                        href="/colaboradores"
+                        class="btn btn-outline-secondary"
+                    >
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+<%- include('partials/footer') %>

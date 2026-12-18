@@ -1,0 +1,194 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #f7f7f7;
+    color: #1d1d1d;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* SIDEBAR*/
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    background-color: #1d1d1d;
+    color: #ffffff;
+    padding: 25px 20px;
+    overflow-y: auto;
+}
+
+/* Título da Sidebar */
+
+.sidebar-title {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 45px;
+}
+
+/* Links da Sidebar */
+
+.sidebar .nav-link {
+    display: block;
+    color: #d5d5d5;
+    padding: 12px 15px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+/* Efeito ao passar o rato */
+
+.sidebar .nav-link:hover {
+    background-color: #303030;
+    color: #ffffff;
+}
+
+/* Página ativa na Sidebar */
+
+.sidebar .nav-link.active {
+    background-color: #383838;
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+
+/*CONTEÚDO PRINCIPAL*/
+
+.main-content {
+    margin-left: 250px;
+    padding: 40px;
+    min-height: 100vh;
+}
+
+/* Títulos principais */
+
+.main-content h1 {
+    font-size: 38px;
+    font-weight: 700;
+    color: #1d1d1d;
+}
+
+
+/*CARTÕES*/
+
+.dashboard-card {
+    background-color: #ffffff;
+    border: 1px solid #e8e8e8;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    transition: box-shadow 0.2s ease,
+                transform 0.2s ease;
+}
+
+/* Efeito ao passar o rato nos cartões */
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+
+/*TABELAS*/
+
+.table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    color: #666666;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.table tbody td {
+    padding-top: 16px;
+    padding-bottom: 16px;
+    vertical-align: middle;
+}
+
+
+/* =========================================
+   FORMULÁRIOS
+========================================= */
+
+.form-control,
+.form-select {
+    border: 1px solid #d9dfe5;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #666666;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+}
+
+
+/*BOTÕES*/
+
+.btn {
+    border-radius: 8px;
+}
+
+.btn-dark {
+    background-color: #252525;
+    border-color: #252525;
+}
+
+.btn-dark:hover {
+    background-color: #000000;
+    border-color: #000000;
+}
+
+
+/*FOOTER*/
+
+footer {
+    margin-left: 250px;
+    padding: 20px 40px;
+    color: #777777;
+    font-size: 13px;
+}
+
+
+/*RESPONSIVIDADE TABLETS E TELEMÓVEIS*/
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 20px;
+    }
+
+    .sidebar-title {
+        margin-bottom: 20px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 25px 20px;
+    }
+
+    .main-content h1 {
+        font-size: 30px;
+    }
+
+    footer {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+}

@@ -1,0 +1,245 @@
+<%- include('partials/header') %>
+
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+
+    <!-- CABEÇALHO -->
+    <section class="mb-4">
+
+        
+<div class="d-flex justify-content-between
+            align-items-center flex-wrap gap-3">
+
+    <div>
+        <h1 class="mb-2">Colaboradores</h1>
+
+        <p class="text-muted mb-0">
+            Gestão dos colaboradores das Pop-up Stores.
+        </p>
+    </div>
+
+    <!-- BOTÃO NOVO COLABORADOR -->
+    <a
+        href="/colaboradores/novo"
+        class="btn btn-dark"
+    >
+        + Novo Colaborador
+    </a>
+
+</div>
+
+
+    </section>
+
+
+    <!-- INDICADORES -->
+    <section class="row g-3 mb-4">
+
+        <!-- Total de colaboradores -->
+        <div class="col-md-4">
+
+            <div class="card dashboard-card h-100">
+                <div class="card-body p-4">
+
+                    <p class="text-muted mb-2">
+                        Total de colaboradores
+                    </p>
+
+                    <h2 class="fw-bold mb-0">
+                        <%= totalColaboradores %>
+                    </h2>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Colaboradores ativos -->
+        <div class="col-md-4">
+
+            <div class="card dashboard-card h-100">
+                <div class="card-body p-4">
+
+                    <p class="text-muted mb-2">
+                        Colaboradores ativos
+                    </p>
+
+                    <h2 class="fw-bold mb-0">
+                        <%= colaboradoresAtivos %>
+                    </h2>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Colaboradores inativos -->
+        <div class="col-md-4">
+
+            <div class="card dashboard-card h-100">
+                <div class="card-body p-4">
+
+                    <p class="text-muted mb-2">
+                        Colaboradores inativos
+                    </p>
+
+                    <h2 class="fw-bold mb-0">
+                        <%= colaboradoresInativos %>
+                    </h2>
+
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LISTAGEM DE COLABORADORES -->
+    <section class="card dashboard-card">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between
+                        align-items-center flex-wrap gap-3 mb-4">
+
+                <div>
+                    <h2 class="h5 mb-1">
+                        Lista de colaboradores
+                    </h2>
+
+                    <p class="text-muted small mb-0">
+                        Consulta os colaboradores registados
+                        e as suas associações.
+                    </p>
+                </div>
+
+                <span class="badge bg-secondary">
+                    <%= colaboradores.length %> registos
+                </span>
+
+            </div>
+
+
+            <!-- TABELA -->
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Email</th>
+                            <th>Telefone</th>
+                            <th>Pop-up Stores</th>
+                            <th>Estado</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <% if (colaboradores.length === 0) { %>
+
+                            <tr>
+                                <td
+                                    colspan="6"
+                                    class="text-center text-muted py-5"
+                                >
+                                    Ainda não existem colaboradores registados.
+                                </td>
+                            </tr>
+
+                        <% } else { %>
+
+                            <% colaboradores.forEach(colaborador => { %>
+
+                                <tr>
+
+                                    <!-- NOME -->
+                                    <td>
+                                        <strong>
+                                            <%= colaborador.nome %>
+                                        </strong>
+                                    </td>
+
+
+                                    <!-- EMAIL -->
+                                    <td>
+                                        <%= colaborador.email || '—' %>
+                                    </td>
+
+
+                                    <!-- TELEFONE -->
+                                    <td>
+                                        <%= colaborador.telefone || '—' %>
+                                    </td>
+
+
+                                    <!-- POP-UP STORES -->
+                                    <td>
+
+                                        <span class="badge bg-light
+                                                     text-dark border">
+
+                                            <%= colaborador.total_popups %>
+
+                                        </span>
+
+                                    </td>
+
+
+                                    <!-- ESTADO -->
+                                    <td>
+
+                                        <% if (colaborador.ativo) { %>
+
+                                            <span class="badge bg-success">
+                                                Ativo
+                                            </span>
+
+                                        <% } else { %>
+
+                                            <span class="badge bg-secondary">
+                                                Inativo
+                                            </span>
+
+                                        <% } %>
+
+                                    </td>
+
+
+                                    <!-- AÇÕES -->
+                                    <td>
+
+                                        <a
+                                            href="/colaboradores/<%= colaborador.id_colaborador %>/detalhe"
+                                            class="btn btn-sm btn-outline-dark"
+                                        >
+                                            Ver detalhes
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+                            <% }); %>
+
+                        <% } %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,112 @@
+<%- include('partials/header') %>
+
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+
+    <!-- Cabeçalho da página -->
+    <section class="mb-4">
+
+        <h1>Localizações</h1>
+
+        <p class="text-muted">
+            Gestão dos espaços onde decorrem as Pop-up Stores.
+        </p>
+
+    </section>
+
+    <!-- Lista de localizações -->
+    <section class="card dashboard-card">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <h2 class="h5 mb-0">
+                    Lista de localizações
+                </h2>
+
+                <!-- Botão para criar uma localização -->
+                <a href="/localizacoes/novo"
+                   class="btn btn-dark">
+                    + Nova localização
+                </a>
+
+            </div>
+
+            <!-- Tabela responsiva -->
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Nome do espaço</th>
+                            <th>Morada</th>
+                            <th>Cidade</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <% localizacoes.forEach(localizacao => { %>
+
+                            <tr>
+
+                                <!-- Nome -->
+                                <td>
+                                    <%= localizacao.nome %>
+                                </td>
+
+                                <!-- Morada -->
+                                <td>
+                                    <%= localizacao.morada %>
+                                </td>
+
+                                <!-- Cidade -->
+                                <td>
+                                    <%= localizacao.cidade %>
+                                </td>
+
+                                <!-- Ações -->
+                                <td>
+
+                                    <!-- Botão Editar -->
+                                    <a href="/localizacoes/<%= localizacao.id_localizacao %>/editar"
+                                       class="btn btn-outline-dark btn-sm">
+                                        Editar
+                                    </a>
+
+                                    <!-- Formulário de eliminação -->
+                                    <form action="/localizacoes/<%= localizacao.id_localizacao %>/eliminar"
+                                          method="POST"
+                                          class="d-inline"
+                                          onsubmit="return confirm('Tens a certeza de que queres eliminar esta localização?');">
+
+                                        <button type="submit"
+                                                class="btn btn-outline-danger btn-sm">
+                                            Eliminar
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+
+                        <% }); %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<%- include('partials/footer') %>

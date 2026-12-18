@@ -1,0 +1,90 @@
+<%
+    const paginaAtual = typeof pagina !== 'undefined' ? pagina : '';
+%>
+
+<nav class="sidebar">
+
+    <h2 class="sidebar-title">Pop-up Store Manager</h2>
+
+    <ul class="nav flex-column">
+
+        <!-- Dashboard -->
+        <li class="nav-item">
+            <a class="nav-link <%= paginaAtual === 'dashboard' ? 'active' : '' %>"
+               href="/dashboard">
+                Dashboard
+            </a>
+        </li>
+
+        <!-- Pop-up Stores -->
+        <li class="nav-item">
+            <a class="nav-link <%= paginaAtual === 'popups' ? 'active' : '' %>"
+               href="/popups">
+                Pop-up Stores
+            </a>
+        </li>
+
+        <!-- Produtos -->
+        <li class="nav-item">
+            <a
+                class="nav-link <%= paginaAtual === 'produtos' ? 'active' : '' %>"
+                href="/produtos">
+                Produtos
+            </a>
+        </li>
+
+
+        <!-- Categorias -->
+        <li class="nav-item">
+            <a class="nav-link <%= paginaAtual === 'categorias' ? 'active' : '' %>"
+            href="/categorias">
+                Categorias
+            </a>
+        </li>
+
+
+        <!-- Stock -->
+        <li class="nav-item">
+            <a
+                href="/stock"
+                class="nav-link <%= paginaAtual === 'stock' ? 'active' : '' %>"
+            >
+                Stock
+            </a>
+        </li>
+
+        
+        <!-- Vendas -->
+        <li class="nav-item">
+            <a
+                class="nav-link <%= paginaAtual === 'vendas' ? 'active' : '' %>"
+                href="/vendas"
+            >
+                Vendas
+            </a>
+        </li>
+
+
+        <!-- Colaboradores -->
+        <li class="nav-item">
+            <a class="nav-link" href="/colaboradores">
+                Colaboradores
+            </a>
+        </li>
+
+        <!-- Localizações -->
+        <a class="nav-link <%= paginaAtual === 'localizacoes' ? 'active' : '' %>"
+        href="/localizacoes">
+            Localizações
+        </a>
+
+        <!-- Relatórios -->
+        <li class="nav-item">
+            <a class="nav-link" href="/relatorios">
+                Relatórios
+            </a>
+        </li>
+
+    </ul>
+
+</nav>

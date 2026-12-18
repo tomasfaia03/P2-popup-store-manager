@@ -1,0 +1,247 @@
+<%- include('partials/header') %>
+
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+
+    <!-- Cabeçalho -->
+    <section class="mb-4">
+
+        <a
+            href="/vendas"
+            class="text-decoration-none text-secondary"
+        >
+            ← Voltar às vendas
+        </a>
+
+        <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-3 mt-3">
+
+            <div>
+                <h1 class="mb-1">
+                    Venda #<%= venda.id_venda %>
+                </h1>
+
+                <p class="text-muted mb-0">
+                    Detalhes da venda realizada na Pop-up Store.
+                </p>
+            </div>
+
+            <!-- Estado -->
+            <% if (venda.estado === 'Concluída') { %>
+
+                <span class="badge bg-success fs-6">
+                    Concluída
+                </span>
+
+            <% } else if (venda.estado === 'Cancelada') { %>
+
+                <span class="badge bg-danger fs-6">
+                    Cancelada
+                </span>
+
+            <% } else { %>
+
+                <span class="badge bg-secondary fs-6">
+                    <%= venda.estado %>
+                </span>
+
+            <% } %>
+
+        </div>
+
+    </section>
+
+    <!-- Informações gerais -->
+    <section class="card dashboard-card mb-4">
+
+        <div class="card-body">
+
+            <h2 class="h5 mb-4">
+                Informações da venda
+            </h2>
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <p class="text-muted small mb-1">
+                        Número da venda
+                    </p>
+
+                    <strong>
+                        #<%= venda.id_venda %>
+                    </strong>
+                </div>
+
+                <div class="col-md-4">
+                    <p class="text-muted small mb-1">
+                        Pop-up Store
+                    </p>
+
+                    <strong>
+                        <%= venda.popup %>
+                    </strong>
+                </div>
+
+                <div class="col-md-4">
+                    <p class="text-muted small mb-1">
+                        Data e hora
+                    </p>
+
+                    <strong>
+                        <%= new Date(
+                            venda.data_venda
+                        ).toLocaleString('pt-PT') %>
+                    </strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Produtos vendidos -->
+    <section class="card dashboard-card mb-4">
+
+        <div class="card-body">
+
+            <h2 class="h5 mb-4">
+                Produtos vendidos
+            </h2>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>SKU</th>
+                            <th>Quantidade</th>
+                            <th>Preço unitário</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <% if (detalhes.length === 0) { %>
+
+                            <tr>
+                                <td
+                                    colspan="5"
+                                    class="text-center text-muted py-4"
+                                >
+                                    Esta venda não tem produtos registados.
+                                </td>
+                            </tr>
+
+                        <% } else { %>
+
+                            <% detalhes.forEach(detalhe => { %>
+
+                                <tr>
+
+                                    <!-- Produto e variante -->
+                                    <td>
+
+                                        <strong>
+                                            <%= detalhe.produto %>
+                                        </strong>
+
+                                        <div class="small text-muted">
+                                            <%= detalhe.tamanho %>
+                                            — <%= detalhe.cor %>
+                                        </div>
+
+                                    </td>
+
+                                    <!-- SKU -->
+                                    <td>
+                                        <%= detalhe.sku %>
+                                    </td>
+
+                                    <!-- Quantidade -->
+                                    <td>
+                                        <%= detalhe.quantidade %>
+                                    </td>
+
+                                    <!-- Preço unitário -->
+                                    <td>
+
+                                        <%= Number(
+                                            detalhe.preco_unitario
+                                        ).toLocaleString('pt-PT', {
+                                            style: 'currency',
+                                            currency: 'EUR'
+                                        }) %>
+
+                                    </td>
+
+                                    <!-- Subtotal -->
+                                    <td>
+
+                                        <strong>
+                                            <%= Number(
+                                                detalhe.subtotal
+                                            ).toLocaleString('pt-PT', {
+                                                style: 'currency',
+                                                currency: 'EUR'
+                                            }) %>
+                                        </strong>
+
+                                    </td>
+
+                                </tr>
+
+                            <% }); %>
+
+                        <% } %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Total da venda -->
+    <section class="card dashboard-card">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between
+                        align-items-center flex-wrap gap-3">
+
+                <div>
+                    <h2 class="h5 mb-1">
+                        Total da venda
+                    </h2>
+
+                    <p class="text-muted small mb-0">
+                        Valor registado no PostgreSQL.
+                    </p>
+                </div>
+
+                <h2 class="mb-0">
+
+                    <%= Number(venda.total).toLocaleString('pt-PT', {
+                        style: 'currency',
+                        currency: 'EUR'
+                    }) %>
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<%- include('partials/footer') %>

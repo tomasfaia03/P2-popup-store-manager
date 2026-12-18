@@ -1,0 +1,275 @@
+
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+
+    <!-- CABEÇALHO DA PÁGINA -->
+    <section class="mb-4">
+
+        <a
+            href="/colaboradores"
+            class="text-decoration-none text-secondary"
+        >
+            ← Voltar aos Colaboradores
+        </a>
+
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mt-3">
+
+            <div>
+                <h1 class="mb-2">
+                    Detalhes do Colaborador
+                </h1>
+
+                <p class="text-muted mb-0">
+                    Consulta os dados e as associações
+                    do colaborador às Pop-up Stores.
+                </p>
+            </div>
+
+            <!-- BOTÕES DE AÇÃO -->
+            <div class="d-flex flex-wrap gap-2">
+
+                <!-- EDITAR COLABORADOR -->
+                <a
+                    href="/colaboradores/<%= colaborador.id_colaborador %>/editar"
+                    class="btn btn-outline-dark"
+                >
+                    Editar Colaborador
+                </a>
+
+                <!-- ASSOCIAR A UMA POP-UP STORE -->
+                <% if (colaborador.ativo) { %>
+
+                    <a
+                        href="/colaboradores/<%= colaborador.id_colaborador %>/associar"
+                        class="btn btn-dark"
+                    >
+                        + Associar Pop-up Store
+                    </a>
+
+                <% } %>
+
+                <!-- ATIVAR OU DESATIVAR COLABORADOR -->
+                <% if (colaborador.ativo) { %>
+
+                    <form
+                        action="/colaboradores/<%= colaborador.id_colaborador %>/estado"
+                        method="POST"
+                        class="m-0"
+                        onsubmit="return confirm('Tens a certeza de que queres desativar este colaborador?');"
+                    >
+                        <button
+                            type="submit"
+                            class="btn btn-outline-danger"
+                        >
+                            Desativar Colaborador
+                        </button>
+                    </form>
+
+                <% } else { %>
+
+                    <form
+                        action="/colaboradores/<%= colaborador.id_colaborador %>/estado"
+                        method="POST"
+                        class="m-0"
+                        onsubmit="return confirm('Tens a certeza de que queres reativar este colaborador?');"
+                    >
+                        <button
+                            type="submit"
+                            class="btn btn-outline-success"
+                        >
+                            Reativar Colaborador
+                        </button>
+                    </form>
+
+                <% } %>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- INFORMAÇÕES DO COLABORADOR -->
+    <section class="card dashboard-card mb-4">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+
+                <h2 class="h5 mb-0">
+                    Informações do Colaborador
+                </h2>
+
+                <!-- ESTADO -->
+                <% if (colaborador.ativo) { %>
+
+                    <span class="badge bg-success">
+                        Ativo
+                    </span>
+
+                <% } else { %>
+
+                    <span class="badge bg-secondary">
+                        Inativo
+                    </span>
+
+                <% } %>
+
+            </div>
+
+            <div class="row g-4">
+
+                <!-- NOME -->
+                <div class="col-md-6">
+
+                    <p class="text-muted small mb-1">
+                        Nome completo
+                    </p>
+
+                    <p class="fw-semibold mb-0">
+                        <%= colaborador.nome %>
+                    </p>
+
+                </div>
+
+                <!-- EMAIL -->
+                <div class="col-md-6">
+
+                    <p class="text-muted small mb-1">
+                        Email
+                    </p>
+
+                    <p class="fw-semibold mb-0">
+                        <%= colaborador.email || 'Não indicado' %>
+                    </p>
+
+                </div>
+
+                <!-- TELEFONE -->
+                <div class="col-md-6">
+
+                    <p class="text-muted small mb-1">
+                        Telefone
+                    </p>
+
+                    <p class="fw-semibold mb-0">
+                        <%= colaborador.telefone || 'Não indicado' %>
+                    </p>
+
+                </div>
+
+                <!-- IDENTIFICADOR -->
+                <div class="col-md-6">
+
+                    <p class="text-muted small mb-1">
+                        Identificador
+                    </p>
+
+                    <p class="fw-semibold mb-0">
+                        #<%= colaborador.id_colaborador %>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- POP-UP STORES ASSOCIADAS -->
+    <section class="card dashboard-card">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+
+                <div>
+                    <h2 class="h5 mb-1">
+                        Pop-up Stores Associadas
+                    </h2>
+
+                    <p class="text-muted small mb-0">
+                        Total de associações:
+                        <strong><%= popups.length %></strong>
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- QUANDO EXISTEM ASSOCIAÇÕES -->
+            <% if (popups.length > 0) { %>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle mb-0">
+
+                        <thead>
+                            <tr>
+                                <th>Pop-up Store</th>
+                                <th>Função</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <% popups.forEach(function(popup) { %>
+
+                                <tr>
+                                    <td class="fw-semibold">
+                                        <%= popup.popup %>
+                                    </td>
+
+                                    <td>
+                                        <%= popup.funcao || 'Não definida' %>
+                                    </td>
+                                </tr>
+
+                            <% }); %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            <% } else { %>
+
+                <!-- QUANDO NÃO EXISTEM ASSOCIAÇÕES -->
+                <div class="text-center py-5 border rounded bg-light">
+
+                    <h3 class="h6 mb-2">
+                        Nenhuma Pop-up Store associada
+                    </h3>
+
+                    <p class="text-muted mb-3">
+                        Este colaborador ainda não está associado
+                        a nenhuma Pop-up Store.
+                    </p>
+
+                    <% if (colaborador.ativo) { %>
+
+                        <a
+                            href="/colaboradores/<%= colaborador.id_colaborador %>/associar"
+                            class="btn btn-dark"
+                        >
+                            + Associar Pop-up Store
+                        </a>
+
+                    <% } %>
+
+                </div>
+
+            <% } %>
+
+        </div>
+
+    </section>
+
+</main>
+
+<%- include('partials/footer') %>

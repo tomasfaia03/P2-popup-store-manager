@@ -1,0 +1,190 @@
+<%- include('partials/header') %>
+
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+
+    <!-- Cabeçalho da página -->
+    <section class="mb-4">
+
+        <h1>Produtos</h1>
+
+        <p class="text-muted">
+            Gestão do catálogo de produtos da marca.
+        </p>
+
+    </section>
+
+    <!-- Lista de produtos -->
+    <section class="card dashboard-card">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <h2 class="h5 mb-0">
+                    Catálogo de produtos
+                </h2>
+
+                <!-- Criar produto -->
+                <a
+                    href="/produtos/novo"
+                    class="btn btn-dark"
+                >
+                    + Novo produto
+                </a>
+
+            </div>
+
+            <!-- Tabela responsiva -->
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>Categoria</th>
+                            <th>Preço base</th>
+                            <th>Estado</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <!-- Verificar se existem produtos -->
+                        <% if (produtos.length === 0) { %>
+
+                            <tr>
+                                <td
+                                    colspan="5"
+                                    class="text-center text-muted py-4"
+                                >
+                                    Ainda não existem produtos registados.
+                                </td>
+                            </tr>
+
+                        <% } else { %>
+
+                            <!-- Percorrer todos os produtos -->
+                            <% produtos.forEach(produto => { %>
+
+                                <tr>
+
+                                    <!-- Nome e descrição -->
+                                    <td>
+
+                                        <strong>
+                                            <%= produto.nome %>
+                                        </strong>
+
+                                        <% if (produto.descricao) { %>
+
+                                            <div class="small text-muted">
+                                                <%= produto.descricao %>
+                                            </div>
+
+                                        <% } %>
+
+                                    </td>
+
+                                    <!-- Categoria -->
+                                    <td>
+                                        <%= produto.categoria %>
+                                    </td>
+
+                                    <!-- Preço formatado em euros -->
+                                    <td>
+
+                                        <%= Number(produto.preco_base).toLocaleString('pt-PT', {
+                                            style: 'currency',
+                                            currency: 'EUR'
+                                        }) %>
+
+                                    </td>
+
+                                    <!-- Estado -->
+                                    <td>
+
+                                        <% if (produto.ativo) { %>
+
+                                            <span class="badge bg-success">
+                                                Ativo
+                                            </span>
+
+                                        <% } else { %>
+
+                                            <span class="badge bg-secondary">
+                                                Inativo
+                                            </span>
+
+                                        <% } %>
+
+                                    </td>
+
+                                    <!-- Ações -->
+                                    <td>
+
+                                        <div class="d-flex flex-wrap gap-2">
+
+                                            <!-- Editar produto -->
+                                            <a
+                                                href="/produtos/<%= produto.id_produto %>/editar"
+                                                class="btn btn-outline-dark btn-sm"
+                                            >
+                                                Editar
+                                            </a>
+
+                                            <!-- Gerir variantes -->
+                                            <a
+                                                href="/produtos/<%= produto.id_produto %>/variantes"
+                                                class="btn btn-outline-primary btn-sm"
+                                            >
+                                                Variantes
+                                            </a>
+
+                                            <!-- Desativar apenas produtos ativos -->
+                                            <% if (produto.ativo) { %>
+
+                                                <form
+                                                    action="/produtos/<%= produto.id_produto %>/desativar"
+                                                    method="POST"
+                                                    class="d-inline"
+                                                    onsubmit="return confirm('Tens a certeza de que queres desativar este produto?');"
+                                                >
+
+                                                    <button
+                                                        type="submit"
+                                                        class="btn btn-outline-danger btn-sm"
+                                                    >
+                                                        Desativar
+                                                    </button>
+
+                                                </form>
+
+                                            <% } %>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            <% }); %>
+
+                        <% } %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<%- include('partials/footer') %>

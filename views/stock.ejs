@@ -1,0 +1,333 @@
+<%- include('partials/header') %>
+
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+
+    <!-- Cabeçalho -->
+    <section class="mb-4">
+
+        <a
+            href="/popups"
+            class="text-decoration-none text-secondary"
+        >
+            ← Voltar às Pop-up Stores
+        </a>
+
+        <h1 class="mt-3">Gestão de Stock</h1>
+
+        <p class="text-muted">
+            Consultar as quantidades disponíveis na Pop-up Store:
+            <strong><%= popup.nome %></strong>
+        </p>
+
+    </section>
+
+    <!-- Resumo -->
+    <section class="row g-3 mb-4">
+
+        <div class="col-md-6">
+
+            <div class="card dashboard-card h-100">
+                <div class="card-body">
+
+                    <p class="text-muted mb-2">
+                        Variantes em stock
+                    </p>
+
+                    <h2 class="mb-0">
+                        <%= stocks.length %>
+                    </h2>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card dashboard-card h-100">
+                <div class="card-body">
+
+                    <p class="text-muted mb-2">
+                        Total de unidades
+                    </p>
+
+                    <h2 class="mb-0">
+                        <%= stocks.reduce((total, stock) =>
+                            total + Number(stock.quantidade), 0) %>
+                    </h2>
+
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Tabela de stock -->
+    <section class="card dashboard-card">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <h2 class="h5 mb-0">
+                    Stock disponível
+                </h2>
+
+                <a
+                    href="/popups/<%= popup.id %>/stock/novo"
+                    class="btn btn-dark"
+                >
+                    + Entrada de stock
+                </a>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>SKU</th>
+                            <th>Tamanho</th>
+                            <th>Cor</th>
+                            <th>Quantidade</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <% if (stocks.length === 0) { %>
+
+                            <tr>
+                                <td
+                                    colspan="5"
+                                    class="text-center text-muted py-4"
+                                >
+                                    Ainda não existe stock registado
+                                    nesta Pop-up Store.
+                                </td>
+                            </tr>
+
+                        <% } else { %>
+
+                            <% stocks.forEach(stock => { %>
+
+                                <tr>
+
+                                    <td>
+                                        <strong><%= stock.produto %></strong>
+                                    </td>
+
+                                    <td>
+                                        <%= stock.sku %>
+                                    </td>
+
+                                    <td>
+                                        <%= stock.tamanho %>
+                                    </td>
+
+                                    <td>
+                                        <%= stock.cor %>
+                                    </td>
+
+                                    <td>
+
+                                        <% if (Number(stock.quantidade) > 0) { %>
+
+                                            <span class="badge bg-success">
+                                                <%= stock.quantidade %> unidades
+                                            </span>
+
+                                        <% } else { %>
+
+                                            <span class="badge bg-secondary">
+                                                Sem stock
+                                            </span>
+
+                                        <% } %>
+
+                                    </td>
+
+                                </tr>
+
+                            <% }); %>
+
+                        <% } %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+<!-- Histórico de movimentos -->
+<section class="card dashboard-card mt-4">
+
+    <div class="card-body">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <div>
+                <h2 class="h5 mb-1">
+                    Histórico de Movimentos
+                </h2>
+
+                <p class="text-muted small mb-0">
+                    Registo das alterações de stock desta Pop-up Store.
+                </p>
+            </div>
+
+            <span class="badge bg-secondary">
+                <%= movimentos.length %> movimentos
+            </span>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Produto</th>
+                        <th>SKU</th>
+                        <th>Tipo</th>
+                        <th>Quantidade</th>
+                        <th>Observação</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <% if (movimentos.length === 0) { %>
+
+                        <tr>
+                            <td
+                                colspan="6"
+                                class="text-center text-muted py-4"
+                            >
+                                Ainda não existem movimentos de stock
+                                nesta Pop-up Store.
+                            </td>
+                        </tr>
+
+                    <% } else { %>
+
+                        <% movimentos.forEach(movimento => { %>
+
+                            <tr>
+
+                                <!-- Data -->
+                                <td>
+                                    <%= new Date(
+                                        movimento.data_movimento
+                                    ).toLocaleString('pt-PT') %>
+                                </td>
+
+                                <!-- Produto e variante -->
+                                <td>
+                                    <strong>
+                                        <%= movimento.produto %>
+                                    </strong>
+
+                                    <div class="small text-muted">
+                                        <%= movimento.tamanho %>
+                                        — <%= movimento.cor %>
+                                    </div>
+                                </td>
+
+                                <!-- SKU -->
+                                <td>
+                                    <%= movimento.sku %>
+                                </td>
+
+                                <!-- Tipo de movimento -->
+                                <td>
+
+                                    <% if (movimento.tipo === 'Entrada') { %>
+
+                                        <span class="badge bg-success">
+                                            Entrada
+                                        </span>
+
+                                    <% } else if (movimento.tipo === 'Venda') { %>
+
+                                        <span class="badge bg-primary">
+                                            Venda
+                                        </span>
+
+                                    <% } else if (movimento.tipo === 'Saída') { %>
+
+                                        <span class="badge bg-danger">
+                                            Saída
+                                        </span>
+
+                                    <% } else { %>
+
+                                        <span class="badge bg-secondary">
+                                            <%= movimento.tipo %>
+                                        </span>
+
+                                    <% } %>
+
+                                </td>
+
+                                <!-- Quantidade movimentada -->
+                                <td>
+
+                                    <% if (
+                                        Number(movimento.quantidade) > 0
+                                    ) { %>
+
+                                        <span class="text-success fw-semibold">
+                                            +<%= movimento.quantidade %>
+                                        </span>
+
+                                    <% } else { %>
+
+                                        <span class="text-danger fw-semibold">
+                                            <%= movimento.quantidade %>
+                                        </span>
+
+                                    <% } %>
+
+                                </td>
+
+                                <!-- Observação -->
+                                <td>
+                                    <%= movimento.observacao || '—' %>
+                                </td>
+
+                            </tr>
+
+                        <% }); %>
+
+                    <% } %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</main>
+
+<%- include('partials/footer') %>
+
+

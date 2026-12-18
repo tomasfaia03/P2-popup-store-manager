@@ -1,0 +1,143 @@
+<%- include('partials/header') %>
+
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+
+    <!-- Título da página -->
+    <section class="mb-4">
+        <h1>Pop-up Stores</h1>
+        <p class="text-muted">
+            Gestão dos eventos temporários da marca.
+        </p>
+    </section>
+
+    <!-- Lista de eventos -->
+    <section class="card dashboard-card">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <h2 class="h5 mb-0">Lista de eventos</h2>
+
+                <!-- Botão de criação -->
+                <a href="/popups/novo" class="btn btn-dark">
+                    + Nova Pop-up Store
+                </a>
+
+            </div>
+
+            <!-- Pesquisa de Pop-up Stores -->
+            <div class="mb-4">
+
+                <label for="pesquisaPopups" class="form-label">
+                    Pesquisar eventos
+                </label>
+
+                <input
+                    type="text"
+                    id="pesquisaPopups"
+                    class="form-control"
+                    placeholder="Pesquisar por nome ou localização..."
+                >
+
+            </div>
+            
+            <!-- Tabela responsiva -->
+            <div class="table-responsive">
+
+                <table id="tabelaPopups" class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Localização</th>
+                            <th>Data início</th>
+                            <th>Data fim</th>
+                            <th>Estado</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <% popups.forEach(popup => { %>
+
+                            <tr>
+                                <td><%= popup.nome %></td>
+                                <td><%= popup.localizacao %></td>
+                                <td><%= popup.dataInicio %></td>
+                                <td><%= popup.dataFim %></td>  
+                                <td>
+                                    <% if (popup.estado === 'Ativa') { %>
+
+                                        <span class="badge bg-success">
+                                            <%= popup.estado %>
+                                        </span>
+
+                                    <% } else if (popup.estado === 'Planeada') { %>
+
+                                        <span class="badge bg-primary">
+                                            <%= popup.estado %>
+                                        </span>
+
+                                    <% } else if (popup.estado === 'Concluída') { %>
+
+                                        <span class="badge bg-secondary">
+                                            <%= popup.estado %>
+                                        </span>
+
+                                    <% } %>
+                                </td>
+                                <!-- Ações -->
+                                <td>
+
+                                    <!-- Botão Editar -->
+                                    <a href="/popups/<%= popup.id %>/editar"
+                                       class="btn btn-outline-dark btn-sm">
+                                        Editar
+                                    </a>
+
+
+                                    <!-- Consultar o stock desta Pop-up Store -->
+                                    <a
+                                        href="/popups/<%= popup.id %>/stock"
+                                        class="btn btn-outline-primary btn-sm"
+                                    >
+                                        Stock
+                                    </a>
+
+
+                                    <!-- Formulário de eliminação -->
+                                    <form action="/popups/<%= popup.id %>/eliminar"
+                                          method="POST"
+                                          class="d-inline"
+                                          onsubmit="return confirm('Tens a certeza de que queres eliminar esta Pop-up Store?');">
+
+                                        <button type="submit"
+                                                class="btn btn-outline-danger btn-sm">
+                                            Eliminar
+                                        </button>
+
+                                    </form>
+
+                                </td>
+                            </tr>
+
+                        <% }); %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="/static/js/popup-pesquisa.js"></script>
+<%- include('partials/footer') %>

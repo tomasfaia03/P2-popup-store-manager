@@ -1,0 +1,157 @@
+<%- include('partials/header') %>
+
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+
+    <!-- Cabeçalho -->
+    <section class="mb-4">
+
+        <h1>Vendas</h1>
+
+        <p class="text-muted">
+            Consulta e gestão das vendas realizadas nas Pop-up Stores.
+        </p>
+
+    </section>
+
+    <!-- Lista de vendas -->
+    <section class="card dashboard-card">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <h2 class="h5 mb-0">
+                    Histórico de Vendas
+                </h2>
+
+                <a
+                    href="/vendas/novo"
+                    class="btn btn-dark"
+                >
+                    + Nova venda
+                </a>
+
+            </div>
+
+            <!-- Tabela responsiva -->
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Venda</th>
+                            <th>Data</th>
+                            <th>Pop-up Store</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <% if (vendas.length === 0) { %>
+
+                            <tr>
+                                <td
+                                    colspan="6"
+                                    class="text-center text-muted py-4"
+                                >
+                                    Ainda não existem vendas registadas.
+                                </td>
+                            </tr>
+
+                        <% } else { %>
+
+                            <% vendas.forEach(venda => { %>
+
+                                <tr>
+
+                                    <!-- Identificador -->
+                                    <td>
+                                        <strong>
+                                            #<%= venda.id_venda %>
+                                        </strong>
+                                    </td>
+
+                                    <!-- Data da venda -->
+                                    <td>
+                                        <%= new Date(
+                                            venda.data_venda
+                                        ).toLocaleString('pt-PT') %>
+                                    </td>
+
+                                    <!-- Pop-up Store -->
+                                    <td>
+                                        <%= venda.popup %>
+                                    </td>
+
+                                    <!-- Total -->
+                                    <td>
+                                        <strong>
+                                            <%= Number(venda.total).toLocaleString('pt-PT', {
+                                                style: 'currency',
+                                                currency: 'EUR'
+                                            }) %>
+                                        </strong>
+                                    </td>
+
+                                    <!-- Estado -->
+                                    <td>
+
+                                        <% if (venda.estado === 'Concluída') { %>
+
+                                            <span class="badge bg-success">
+                                                Concluída
+                                            </span>
+
+                                        <% } else if (venda.estado === 'Cancelada') { %>
+
+                                            <span class="badge bg-danger">
+                                                Cancelada
+                                            </span>
+
+                                        <% } else { %>
+
+                                            <span class="badge bg-secondary">
+                                                <%= venda.estado %>
+                                            </span>
+
+                                        <% } %>
+
+                                    </td>
+
+                                    <!-- Ações -->
+                                    <td>
+
+                                        <a
+                                            href="/vendas/<%= venda.id_venda %>/detalhe"
+                                            class="btn btn-outline-dark btn-sm"
+                                        >
+                                            Ver detalhes
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+                            <% }); %>
+
+                        <% } %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<%- include('partials/footer') %>

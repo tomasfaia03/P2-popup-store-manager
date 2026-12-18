@@ -1,0 +1,172 @@
+<%- include('partials/header') %>
+
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+
+    <!-- CABEÇALHO -->
+    <section class="mb-4">
+
+        <a
+            href="/colaboradores"
+            class="text-decoration-none text-secondary"
+        >
+            ← Voltar aos colaboradores
+        </a>
+
+        <h1 class="mt-3 mb-2">
+            Associar a Pop-up Store
+        </h1>
+
+        <p class="text-muted">
+            Define a Pop-up Store onde o colaborador
+            desempenha funções.
+        </p>
+
+    </section>
+
+
+    <!-- INFORMAÇÃO DO COLABORADOR -->
+    <section class="card dashboard-card mb-4">
+
+        <div class="card-body p-4">
+
+            <p class="text-muted small mb-2">
+                Colaborador selecionado
+            </p>
+
+            <h2 class="h5 fw-bold mb-1">
+                <%= colaborador.nome %>
+            </h2>
+
+            <p class="text-muted mb-0">
+                <%= colaborador.email || 'Sem email registado' %>
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FORMULÁRIO DE ASSOCIAÇÃO -->
+    <section class="card dashboard-card">
+
+        <div class="card-body p-4">
+
+            <h2 class="h5 mb-4">
+                Dados da associação
+            </h2>
+
+
+            <!-- MENSAGEM DE ERRO -->
+            <% if (erro) { %>
+
+                <div class="alert alert-danger" role="alert">
+                    <%= erro %>
+                </div>
+
+            <% } %>
+
+
+            <form
+                action="/colaboradores/<%= colaborador.id_colaborador %>/associar"
+                method="POST"
+            >
+
+                <!-- SELECIONAR POP-UP STORE -->
+                <div class="mb-3">
+
+                    <label for="id_popup" class="form-label">
+                        Pop-up Store
+                        <span class="text-danger">*</span>
+                    </label>
+
+                    <select
+                        id="id_popup"
+                        name="id_popup"
+                        class="form-select"
+                        required
+                    >
+
+                        <option value="">
+                            Seleciona uma Pop-up Store
+                        </option>
+
+                        
+
+<% popups.forEach(popup => { %>
+
+    <option value="<%= popup.id %>">
+        <%= popup.nome %>
+    </option>
+
+<% }); %>
+
+
+
+                    </select>
+
+                    <% if (popups.length === 0) { %>
+
+                        <div class="form-text text-danger">
+                            Não existem Pop-up Stores registadas.
+                        </div>
+
+                    <% } %>
+
+                </div>
+
+
+                <!-- FUNÇÃO DO COLABORADOR -->
+                <div class="mb-4">
+
+                    <label for="funcao" class="form-label">
+                        Função
+                    </label>
+
+                    <input
+                        type="text"
+                        id="funcao"
+                        name="funcao"
+                        class="form-control"
+                        placeholder="Ex.: Vendedor, Responsável, Assistente"
+                        maxlength="100"
+                    >
+
+                    <div class="form-text">
+                        Indica a função desempenhada nesta Pop-up Store.
+                        Este campo é opcional.
+                    </div>
+
+                </div>
+
+
+                <!-- BOTÕES -->
+                <div class="d-flex flex-wrap gap-2">
+
+                    <button
+                        type="submit"
+                        class="btn btn-dark"
+                        <%= popups.length === 0 ? 'disabled' : '' %>
+                    >
+                        Guardar associação
+                    </button>
+
+                    <a
+                        href="/colaboradores"
+                        class="btn btn-outline-secondary"
+                    >
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+<%- include('partials/footer') %>

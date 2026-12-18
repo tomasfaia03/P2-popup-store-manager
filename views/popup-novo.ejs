@@ -1,0 +1,127 @@
+
+<%- include('partials/header') %>
+
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+
+    <section class="mb-4">
+        <h1>Nova Pop-up Store</h1>
+        <p class="text-muted">
+            Preenche os dados do novo evento.
+        </p>
+    </section>
+
+    <section class="card dashboard-card">
+        <div class="card-body">
+
+            <form action="/popups" method="POST">
+
+                <div class="mb-3">
+                    <label for="nome" class="form-label">
+                        Nome do evento
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           id="nome"
+                           name="nome"
+                           required>
+                           
+                </div>
+
+                
+<!-- Localização -->
+<div class="mb-3">
+
+    <label for="id_localizacao" class="form-label">
+        Localização
+    </label>
+
+    <select
+        class="form-select"
+        id="id_localizacao"
+        name="id_localizacao"
+        required>
+
+        <option value="" selected disabled>
+            Seleciona uma localização
+        </option>
+
+        <% localizacoes.forEach(localizacao => { %>
+
+            <option value="<%= localizacao.id_localizacao %>">
+                <%= localizacao.nome %> - <%= localizacao.cidade %>
+            </option>
+
+        <% }); %>
+
+    </select>
+
+</div>
+
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label for="dataInicio" class="form-label">
+                            Data de início
+                        </label>
+
+                        <input type="date"
+                               class="form-control"
+                               id="dataInicio"
+                               name="dataInicio"
+                               required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label for="dataFim" class="form-label">
+                            Data de fim
+                        </label>
+
+                        <input type="date"
+                               class="form-control"
+                               id="dataFim"
+                               name="dataFim"
+                               required>
+                    </div>
+
+                </div>
+
+                <div class="mb-4">
+                    <label for="estado" class="form-label">
+                        Estado
+                    </label>
+
+                    <select class="form-select"
+                            id="estado"
+                            name="estado"
+                            required>
+
+                        <option value="">Selecionar estado</option>
+                        <option value="Planeada">Planeada</option>
+                        <option value="Ativa">Ativa</option>
+                        <option value="Concluída">Concluída</option>
+
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-dark">
+                    Guardar evento
+                </button>
+
+                <a href="/popups" class="btn btn-outline-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </div>
+    </section>
+
+</main>
+
+<script src="/static/js/popup-validacao.js"></script>
+
+<%- include('partials/footer') %>

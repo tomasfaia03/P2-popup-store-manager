@@ -1,0 +1,312 @@
+<%- include('partials/header') %>
+
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+
+    <!-- CABEÇALHO -->
+    <section class="mb-4">
+
+        <h1 class="mb-2">Stock Global</h1>
+
+        <p class="text-muted">
+            Consulta as quantidades disponíveis em todas
+            as Pop-up Stores.
+        </p>
+
+    </section>
+
+    <!-- INDICADORES -->
+    <section class="row g-3 mb-4">
+
+        <!-- Variantes registadas -->
+        <div class="col-md-4">
+
+            <div class="card dashboard-card h-100">
+                <div class="card-body">
+
+                    <p class="text-muted mb-2">
+                        Variantes registadas
+                    </p>
+
+                    <h2 class="display-6 fw-bold mb-0">
+                        <%= totalVariantes %>
+                    </h2>
+
+                    <small class="text-muted">
+                        Registos de stock
+                    </small>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Unidades disponíveis -->
+        <div class="col-md-4">
+
+            <div class="card dashboard-card h-100">
+                <div class="card-body">
+
+                    <p class="text-muted mb-2">
+                        Unidades disponíveis
+                    </p>
+
+                    <h2 class="display-6 fw-bold mb-0">
+                        <%= totalUnidades %>
+                    </h2>
+
+                    <small class="text-muted">
+                        Total de unidades em stock
+                    </small>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Variantes esgotadas -->
+        <div class="col-md-4">
+
+            <div class="card dashboard-card h-100">
+                <div class="card-body">
+
+                    <p class="text-muted mb-2">
+                        Variantes esgotadas
+                    </p>
+
+                    <h2 class="display-6 fw-bold mb-0">
+                        <%= variantesEsgotadas %>
+                    </h2>
+
+                    <small class="text-muted">
+                        Registos com zero unidades
+                    </small>
+
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TABELA DE STOCK GLOBAL -->
+    <section class="card dashboard-card">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between
+                        align-items-center flex-wrap gap-3 mb-4">
+
+                <div>
+                    <h2 class="h5 mb-1">
+                        Stock por Pop-up Store
+                    </h2>
+
+                    <p class="text-muted small mb-0">
+                        Consulta todas as variantes registadas.
+                    </p>
+                </div>
+
+                
+                <span
+                    id="contador-stock"
+                    class="badge bg-secondary">
+                    <%= stocks.length %> registos
+                </span>
+
+
+            </div>
+            
+
+
+<!-- PESQUISA E FILTRO DE STOCK -->
+<div class="row g-3 mb-4">
+
+    <!-- Pesquisa -->
+    <div class="col-md-7">
+
+        <label for="pesquisa-stock" class="form-label">
+            Pesquisar stock
+        </label>
+
+        <input
+            type="search"
+            id="pesquisa-stock"
+            class="form-control"
+            placeholder="Pesquisar Pop-up, produto, SKU, tamanho ou cor..."
+            autocomplete="off"
+        >
+
+    </div>
+
+    <!-- Filtro por estado -->
+    <div class="col-md-5">
+
+        <label for="filtro-estado-stock" class="form-label">
+            Estado do stock
+        </label>
+
+        <select
+            id="filtro-estado-stock"
+            class="form-select"
+        >
+            <option value="todos">
+                Todos os estados
+            </option>
+
+            <option value="disponivel">
+                Disponível (6 ou mais)
+            </option>
+
+            <option value="baixo">
+                Stock baixo (1 a 5)
+            </option>
+
+            <option value="esgotado">
+                Esgotado (0)
+            </option>
+        </select>
+
+    </div>
+
+</div>
+
+
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Pop-up Store</th>
+                            <th>Produto</th>
+                            <th>SKU</th>
+                            <th>Variante</th>
+                            <th>Quantidade</th>
+                            <th>Estado</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <% if (stocks.length === 0) { %>
+
+                            <tr>
+                                <td colspan="7"
+                                    class="text-center text-muted py-5">
+
+                                    Ainda não existem registos de stock.
+
+                                </td>
+                            </tr>
+
+                        <% } else { %>
+
+                            <% stocks.forEach(stock => { %>
+
+                                <tr>
+
+                                    <!-- Pop-up -->
+                                    <td>
+                                        <strong>
+                                            <%= stock.popup %>
+                                        </strong>
+                                    </td>
+
+                                    <!-- Produto -->
+                                    <td>
+
+                                        <%= stock.produto %>
+
+                                        <% if (!stock.ativo) { %>
+
+                                            <span class="badge bg-secondary ms-1">
+                                                Inativo
+                                            </span>
+
+                                        <% } %>
+
+                                    </td>
+
+                                    <!-- SKU -->
+                                    <td>
+                                        <span class="text-muted">
+                                            <%= stock.sku %>
+                                        </span>
+                                    </td>
+
+                                    <!-- Variante -->
+                                    <td>
+                                        <%= stock.tamanho %>
+                                        —
+                                        <%= stock.cor %>
+                                    </td>
+
+                                    <!-- Quantidade -->
+                                    <td>
+                                        <strong>
+                                            <%= stock.quantidade %>
+                                        </strong>
+                                    </td>
+
+                                    <!-- Estado -->
+                                    <td>
+
+                                        <% if (Number(stock.quantidade) === 0) { %>
+
+                                            <span class="badge bg-danger">
+                                                Esgotado
+                                            </span>
+
+                                        <% } else if (Number(stock.quantidade) <= 5) { %>
+
+                                            <span class="badge bg-warning text-dark">
+                                                Stock baixo
+                                            </span>
+
+                                        <% } else { %>
+
+                                            <span class="badge bg-success">
+                                                Disponível
+                                            </span>
+
+                                        <% } %>
+
+                                    </td>
+
+                                    <!-- Ações -->
+                                    <td>
+
+                                        <a
+                                            href="/popups/<%= stock.id_popup %>/stock"
+                                            class="btn btn-sm btn-outline-dark"
+                                        >
+                                            Ver stock
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+                            <% }); %>
+
+                        <% } %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="/static/js/stock-pesquisa.js"></script>
+
+<%- include('partials/footer') %>

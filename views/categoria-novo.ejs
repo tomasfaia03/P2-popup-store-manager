@@ -1,0 +1,63 @@
+<%- include('partials/header') %>
+
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+
+    <!-- Cabeçalho -->
+    <section class="mb-4">
+
+        <h1>Nova Categoria</h1>
+
+        <p class="text-muted">
+            Registar uma nova categoria de produtos da marca.
+        </p>
+
+    </section>
+
+    <!-- Formulário de criação -->
+    <section class="card dashboard-card">
+
+        <div class="card-body">
+
+            <form action="/categorias" method="POST">
+
+                <!-- Nome da categoria -->
+                <div class="mb-4">
+
+                    <label for="nome" class="form-label">
+                        Nome da categoria
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="nome"
+                        name="nome"
+                        maxlength="100"
+                        placeholder="Ex.: Calças"
+                        required
+                    >
+
+                </div>
+
+                <!-- Botões -->
+                <button type="submit"
+                        class="btn btn-dark">
+                    Guardar categoria
+                </button>
+
+                <a href="/categorias"
+                   class="btn btn-outline-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+<%- include('partials/footer') %>

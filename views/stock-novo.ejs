@@ -1,0 +1,123 @@
+<%- include('partials/header') %>
+
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+
+    <!-- Cabeçalho -->
+    <section class="mb-4">
+
+        <a
+            href="/popups/<%= popup.id %>/stock"
+            class="text-decoration-none text-secondary"
+        >
+            ← Voltar ao stock
+        </a>
+
+        <h1 class="mt-3">Entrada de Stock</h1>
+
+        <p class="text-muted">
+            Adicionar unidades ao inventário da Pop-up Store
+            <strong><%= popup.nome %></strong>.
+        </p>
+
+    </section>
+
+    <!-- Formulário -->
+    <section class="card dashboard-card">
+
+        <div class="card-body">
+
+            <form
+                action="/popups/<%= popup.id %>/stock"
+                method="POST"
+            >
+
+                <!-- Variante do produto -->
+                <div class="mb-3">
+
+                    <label for="id_variante" class="form-label">
+                        Produto e variante
+                    </label>
+
+                    <select
+                        id="id_variante"
+                        name="id_variante"
+                        class="form-select"
+                        required
+                    >
+
+                        <option value="">
+                            Seleciona uma variante
+                        </option>
+
+                        <% variantes.forEach(variante => { %>
+
+                            <option value="<%= variante.id_variante %>">
+                                <%= variante.produto %>
+                                — <%= variante.tamanho %>
+                                — <%= variante.cor %>
+                                (<%= variante.sku %>)
+                            </option>
+
+                        <% }); %>
+
+                    </select>
+
+                    <div class="form-text">
+                        Seleciona a combinação exata de tamanho e cor.
+                    </div>
+
+                </div>
+
+                <!-- Quantidade -->
+                <div class="mb-4">
+
+                    <label for="quantidade" class="form-label">
+                        Quantidade a adicionar
+                    </label>
+
+                    <input
+                        type="number"
+                        id="quantidade"
+                        name="quantidade"
+                        class="form-control"
+                        min="1"
+                        step="1"
+                        placeholder="Ex.: 10"
+                        required
+                    >
+
+                    <div class="form-text">
+                        Introduz um número inteiro positivo de unidades.
+                    </div>
+
+                </div>
+
+                <!-- Botões -->
+                <div class="d-flex gap-2">
+
+                    <button
+                        type="submit"
+                        class="btn btn-dark">
+                        Registar entrada
+                    </button>
+
+                    <a
+                        href="/popups/<%= popup.id %>/stock"
+                        class="btn btn-outline-secondary"
+                    >
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,147 @@
+<%- include('partials/header') %>
+
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+
+    <!-- Título da página -->
+    <section class="mb-4">
+        <h1>Editar Pop-up Store</h1>
+        <p class="text-muted">
+            Alterar os dados do evento selecionado.
+        </p>
+    </section>
+
+    <!-- Formulário de edição -->
+    <section class="card dashboard-card">
+
+        <div class="card-body">
+
+            <form action="/popups/<%= popup.id %>/editar" method="POST">
+
+                <!-- Nome do evento -->
+                <div class="mb-3">
+                    <label for="nome" class="form-label">
+                        Nome do evento
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           id="nome"
+                           name="nome"
+                           value="<%= popup.nome %>"
+                           required>
+                </div>
+
+                
+<!-- Localização -->
+<div class="mb-3">
+
+    <label for="id_localizacao" class="form-label">
+        Localização
+    </label>
+
+    <select
+        class="form-select"
+        id="id_localizacao"
+        name="id_localizacao"
+        required>
+
+        <% localizacoes.forEach(localizacao => { %>
+
+            <option
+                value="<%= localizacao.id_localizacao %>"
+                <%= popup.idLocalizacao === localizacao.id_localizacao ? 'selected' : '' %>>
+
+                <%= localizacao.nome %> - <%= localizacao.cidade %>
+
+            </option>
+
+        <% }); %>
+
+    </select>
+
+</div>
+
+
+                <!-- Datas do evento -->
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label for="dataInicio" class="form-label">
+                            Data de início
+                        </label>
+
+                        <input type="date"
+                               class="form-control"
+                               id="dataInicio"
+                               name="dataInicio"
+                               value="<%= popup.dataInicio %>"
+                               required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label for="dataFim" class="form-label">
+                            Data de fim
+                        </label>
+
+                        <input type="date"
+                               class="form-control"
+                               id="dataFim"
+                               name="dataFim"
+                               value="<%= popup.dataFim %>"
+                               required>
+                    </div>
+
+                </div>
+
+                <!-- Estado do evento -->
+                <div class="mb-4">
+                    <label for="estado" class="form-label">
+                        Estado
+                    </label>
+
+                    <select class="form-select"
+                            id="estado"
+                            name="estado"
+                            required>
+
+                        <option value="Planeada"
+                            <%= popup.estado === 'Planeada' ? 'selected' : '' %>>
+                            Planeada
+                        </option>
+
+                        <option value="Ativa"
+                            <%= popup.estado === 'Ativa' ? 'selected' : '' %>>
+                            Ativa
+                        </option>
+
+                        <option value="Concluída"
+                            <%= popup.estado === 'Concluída' ? 'selected' : '' %>>
+                            Concluída
+                        </option>
+
+                    </select>
+                </div>
+
+                <!-- Botões -->
+                <button type="submit" class="btn btn-dark">
+                    Guardar alterações
+                </button>
+
+                <a href="/popups" class="btn btn-outline-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- Validação das datas -->
+<script src="/static/js/popup-validacao.js"></script>
+
+<%- include('partials/footer') %>

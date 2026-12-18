@@ -1,0 +1,163 @@
+<%- include('partials/header') %>
+
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+
+    <!-- Cabeçalho -->
+    <section class="mb-4">
+
+        <a
+            href="/vendas"
+            class="text-decoration-none text-secondary"
+        >
+            ← Voltar às vendas
+        </a>
+
+        <h1 class="mt-3">Nova Venda</h1>
+
+        <p class="text-muted">
+            Registar uma venda realizada numa Pop-up Store.
+        </p>
+
+    </section>
+
+    <!-- Formulário -->
+    <section class="card dashboard-card">
+
+        <div class="card-body">
+
+            <form action="/vendas" method="POST">
+
+                <!-- Pop-up Store -->
+                <div class="mb-3">
+
+                    <label for="id_popup" class="form-label">
+                        Pop-up Store
+                    </label>
+
+                    <select
+                        id="id_popup"
+                        name="id_popup"
+                        class="form-select"
+                        required
+                    >
+
+                        <option value="">
+                            Seleciona uma Pop-up Store
+                        </option>
+
+                        <% popups.forEach(popup => { %>
+
+                            <option value="<%= popup.id %>">
+                                <%= popup.nome %>
+                            </option>
+
+                        <% }); %>
+
+                    </select>
+
+                </div>
+
+                <!-- Variante -->
+                <div class="mb-3">
+
+                    <label for="id_stock" class="form-label">
+                        Produto e variante
+                    </label>
+
+                    <select
+                        id="id_stock"
+                        name="id_stock"
+                        class="form-select"
+                        required
+                    >
+
+                        <option value="">
+                            Seleciona primeiro uma Pop-up Store
+                        </option>
+
+                    </select>
+
+                    <div class="form-text">
+                        Apenas serão apresentadas variantes com stock
+                        disponível na Pop-up selecionada.
+                    </div>
+
+                </div>
+
+                <!-- Quantidade -->
+                <div class="mb-3">
+
+                    <label for="quantidade" class="form-label">
+                        Quantidade
+                    </label>
+
+                    <input
+                        type="number"
+                        id="quantidade"
+                        name="quantidade"
+                        class="form-control"
+                        min="1"
+                        step="1"
+                        value="1"
+                        required
+                    >
+
+                </div>
+
+                <!-- Resumo da venda -->
+                <div class="border rounded p-3 mb-4 bg-light">
+
+                    <h2 class="h6">
+                        Resumo da venda
+                    </h2>
+
+                    <p class="text-muted mb-2">
+                        O total será calculado com base no preço
+                        do produto e na quantidade selecionada.
+                    </p>
+
+                    <div class="d-flex justify-content-between">
+
+                        <strong>Total estimado</strong>
+
+                        <strong id="total-estimado">
+                            0,00 €
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <!-- Botões -->
+                <div class="d-flex gap-2">
+
+                    <button
+                        type="submit"
+                        class="btn btn-dark">
+                        Registar venda
+                    </button>
+
+                    <a
+                        href="/vendas"
+                        class="btn btn-outline-secondary"
+                    >
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<script src="/static/js/venda-formulario.js"></script>
+
+
+<%- include('partials/footer') %>
